@@ -1,0 +1,60 @@
+@model AppointmentListViewModel
+@{
+    ViewData["Title"] = "Rendez-vous";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Rendez-vous</h1>
+    <a asp-action="Create" class="btn btn-primary">Nouveau rendez-vous</a>
+</div>
+
+@* Filtres envoyés en GET : /Appointment?doctorId=...&date=... *@
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="doctorId" asp-for="DoctorId" asp-items="@ViewBag.Doctors" class="form-select">
+            <option value="">Tous les médecins</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <input type="date" name="date" value="@Model.Date?.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Filtrer</button>
+        <a asp-action="Index" class="btn btn-link">Effacer</a>
+    </div>
+</form>
+
+@if (Model.Appointments.Count == 0)
+{
+    <p class="text-muted">Aucun rendez-vous trouvé.</p>
+}
+else
+{
+    <p class="text-muted">@Model.Appointments.Count rendez-vous trouvé(s)</p>
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Date et heure</th>
+                <th>Patient</th>
+                <th>Médecin</th>
+                <th>Motif</th>
+                <th style="width: 180px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Appointments)
+            {
+                <tr>
+                    <td>@item.AppointmentDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@item.Patient?.FullName</td>
+                    <td>@item.Doctor?.FullName</td>
+                    <td>@item.Reason</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Annuler</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,88 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<h1>Tableau de bord</h1>
+
+<div class="row mb-4">
+    <div class="col-md-4 mb-2">
+        <div class="stat-box">
+            <div class="number">@Model.DoctorCount</div>
+            <div>Médecins</div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-2">
+        <div class="stat-box">
+            <div class="number">@Model.PatientCount</div>
+            <div>Patients</div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-2">
+        <div class="stat-box">
+            <div class="number">@Model.AppointmentCount</div>
+            <div>Rendez-vous enregistrés</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-7 mb-4">
+        <h2>Rendez-vous du jour (@DateTime.Today.ToString("dd/MM/yyyy"))</h2>
+        @if (Model.TodayAppointments.Count == 0)
+        {
+            <p class="text-muted">Aucun rendez-vous aujourd'hui.</p>
+        }
+        else
+        {
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Heure</th>
+                        <th>Patient</th>
+                        <th>Médecin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.TodayAppointments)
+                    {
+                        <tr>
+                            <td>@item.AppointmentDate.ToString("HH:mm")</td>
+                            <td>@item.Patient?.FullName</td>
+                            <td>@item.Doctor?.FullName</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        <a asp-controller="Appointment" asp-action="Create" class="btn btn-primary">Nouveau rendez-vous</a>
+    </div>
+
+    <div class="col-md-5 mb-4">
+        <h2>Rendez-vous par spécialité</h2>
+        @if (Model.StatsBySpecialty.Count == 0)
+        {
+            <p class="text-muted">Pas encore de données.</p>
+        }
+        else
+        {
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Spécialité</th>
+                        <th>Nombre</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var stat in Model.StatsBySpecialty)
+                    {
+                        <tr>
+                            <td>@stat.SpecialtyName</td>
+                            <td>@stat.AppointmentCount</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

@@ -1,0 +1,19 @@
+@* Vue partielle : barre de navigation, appelée depuis _Layout *@
+<nav class="navbar navbar-expand-sm navbar-dark clinic-navbar mb-4">
+    <div class="container">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">Gestion Clinique</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Accueil</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Appointment" asp-action="Index">Rendez-vous</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Patient" asp-action="Index">Patients</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Doctor" asp-action="Index">Médecins</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Specialty" asp-action="Index">Spécialités</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>

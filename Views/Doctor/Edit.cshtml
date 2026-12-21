@@ -1,0 +1,22 @@
+@model Doctor
+@{
+    ViewData["Title"] = "Modifier le médecin";
+}
+
+<h1>Modifier le médecin</h1>
+
+<div class="form-box">
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="Id" />
+
+        <partial name="_DoctorFields" model="Model" />
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a asp-action="Index" class="btn btn-link">Retour à la liste</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

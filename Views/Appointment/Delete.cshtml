@@ -1,0 +1,20 @@
+@model Appointment
+@{
+    ViewData["Title"] = "Annuler le rendez-vous";
+}
+
+<h1>Annuler le rendez-vous</h1>
+
+<div class="form-box">
+    <p>Voulez-vous vraiment annuler ce rendez-vous ?</p>
+    <p><strong>Date :</strong> @Model.AppointmentDate.ToString("dd/MM/yyyy HH:mm")</p>
+    <p><strong>Patient :</strong> @Model.Patient?.FullName</p>
+    <p><strong>Médecin :</strong> @Model.Doctor?.FullName</p>
+    <p><strong>Motif :</strong> @Model.Reason</p>
+
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Confirmer l'annulation</button>
+        <a asp-action="Index" class="btn btn-link">Retour</a>
+    </form>
+</div>

@@ -1,0 +1,22 @@
+@model Appointment
+@{
+    ViewData["Title"] = "Nouveau rendez-vous";
+}
+
+<h1>Nouveau rendez-vous</h1>
+
+<div class="form-box">
+    <form asp-action="Create" method="post">
+        @* Affiche les erreurs des règles métier (médecin occupé, date passée...) *@
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+        <partial name="_AppointmentFields" model="Model" />
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a asp-action="Index" class="btn btn-link">Retour à la liste</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

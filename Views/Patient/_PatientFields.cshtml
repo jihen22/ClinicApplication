@@ -1,0 +1,20 @@
+@model Patient
+@* Vue partielle fortement typée : champs communs aux formulaires Create et Edit *@
+
+<div class="mb-3">
+    <label asp-for="FullName" class="form-label">Nom complet</label>
+    <input asp-for="FullName" class="form-control" />
+    <span asp-validation-for="FullName" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="BirthDate" class="form-label">Date de naissance</label>
+    <input asp-for="BirthDate" type="date" class="form-control" />
+    <span asp-validation-for="BirthDate" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Phone" class="form-label">Téléphone</label>
+    <input asp-for="Phone" class="form-control" />
+    <span asp-validation-for="Phone" class="text-danger"></span>
+</div>
